@@ -1,10 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/FUF_4icX0AEpADE.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wilson's Portfolio</title>
+    <title>Wilson Cho — Full-stack software engineer | wilson.cxx</title>
+    <meta
+      name="description"
+      content="Wilson Cho is a software engineer in Singapore and Malaysia who builds full-stack products. See Xponent, Spotter and a weather app for people with asthma, all live."
+    />
+    <meta name="author" content="Wilson Cho" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0e0c" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="%VITE_SITE_URL%" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="wilson.cxx" />
+    <meta property="og:title" content="Wilson Cho — Full-stack software engineer" />
+    <meta
+      property="og:description"
+      content="I turn messy, real-world workflows into software people rely on. See Xponent, Spotter and a weather app for people with asthma."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%" />
+    <meta property="og:image" content="%VITE_SITE_URL%og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="wilson.cxx — Wilson Cho, full-stack software engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Wilson Cho",
+        "alternateName": "Cho Xuan Xian",
+        "jobTitle": "Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "Meiban International" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Multimedia University" },
+        "url": "%VITE_SITE_URL%",
+        "email": "mailto:xuanxian2001@gmail.com",
+        "sameAs": ["https://github.com/wilsoncxx", "https://www.linkedin.com/in/wilsoncxx"]
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (error) {
+          document.documentElement.classList.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

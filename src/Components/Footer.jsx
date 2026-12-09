@@ -1,58 +1,39 @@
-import { ArrowUp, Github, Mail } from "lucide-react";
-import { contactEmailHref } from "@/lib/contact";
-import { useInView } from "@/lib/useInView";
+import { ArrowUp } from "lucide-react";
+import { contactEmailHref, githubUrl, linkedinUrl } from "@/lib/contact";
+import { LogoMark, Wordmark } from "./Logo";
 
-export const Footer = () => {
-  const { ref, isInView } = useInView({ rootMargin: "0px 0px -4% 0px" });
+const profileLinks = [
+  { name: "LinkedIn", href: linkedinUrl },
+  { name: "GitHub", href: githubUrl },
+];
 
-  return (
-    <footer
-      ref={ref}
-      data-visible={isInView ? "true" : "false"}
-      className="relative px-4 py-10 border-t border-border bg-card/70"
-    >
-      <div className="container mx-auto max-w-5xl">
-        <div
-          style={{ "--reveal-delay": "0ms" }}
-          className="reveal-up footer-shell"
-        >
-          <div className="text-left">
-            <a href="#hero" className="footer-brand">
-              Wilson<span>Cho</span>
-            </a>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Building responsive software with practical design and reliable
-              engineering.
-            </p>
-          </div>
-
-          <div className="footer-actions">
-            <a
-              href="https://github.com/wilsoncxx"
-              target="_blank"
-              rel="noreferrer"
-              className="footer-icon-button"
-              aria-label="Open GitHub profile"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-            <a
-              href={contactEmailHref}
-              className="footer-icon-button"
-              aria-label="Email Wilson"
-            >
-              <Mail className="h-4 w-4" />
-            </a>
-            <a
-              href="#hero"
-              className="footer-top-button"
-              aria-label="Back to top"
-            >
-              <ArrowUp size={18} />
-            </a>
-          </div>
-        </div>
+export const Footer = () => (
+  <footer className="border-t border-line">
+    <div className="shell flex flex-col gap-6 py-10 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-center gap-3">
+        <LogoMark className="size-7" />
+        <p>
+          <Wordmark className="text-sm text-ink" />
+          <span className="mx-2" aria-hidden="true">·</span>
+          <span>© {new Date().getFullYear()} Wilson Cho</span>
+        </p>
       </div>
-    </footer>
-  );
-};
+
+      <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        {profileLinks.map((link) => (
+          <a key={link.name} href={link.href} target="_blank" rel="noreferrer" className="hover:text-ink">
+            {link.name}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+        <a href={contactEmailHref} className="hover:text-ink">
+          Email
+        </a>
+        <a href="#top" className="inline-flex items-center gap-1.5 hover:text-ink">
+          Back to top
+          <ArrowUp className="size-3.5" aria-hidden="true" />
+        </a>
+      </nav>
+    </div>
+  </footer>
+);

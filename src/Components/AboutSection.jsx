@@ -1,129 +1,126 @@
-import { Briefcase, Code, Wrench } from "lucide-react";
 import { useInView } from "@/lib/useInView";
+import { SectionHeading } from "./SectionHeading";
+
+const timeline = [
+  {
+    period: "Jun 2024 – now",
+    role: "Software Engineer",
+    place: "Meiban International · Singapore",
+    summary:
+      "Modernising enterprise planning and execution systems: Flutter front ends, C# and .NET APIs on SQL, role-based access control, audit tracking and real-time sync.",
+  },
+  {
+    period: "Jul – Nov 2023",
+    role: "Software Engineer",
+    place: "E Stream Software (SQL Accounting) · Malaysia",
+    summary:
+      "OCR for accounting documents, and Flutter mobile features for Malaysia's LHDN e-Invoicing initiative.",
+  },
+  {
+    period: "2020 – 2024",
+    role: "BSc Computer Science (Hons)",
+    place: "Multimedia University · Malaysia",
+    summary: "First-class honours, CGPA 3.9 of 4.0, Dean's List.",
+  },
+];
+
+const skillGroups = [
+  {
+    title: "Languages",
+    items: ["C#", "TypeScript", "JavaScript", "SQL", "Dart", "Java", "Python", "C++"],
+  },
+  {
+    title: "Front end",
+    items: ["React", "Next.js", "Flutter", "Tailwind CSS", "HTML & CSS", "Blazor"],
+  },
+  {
+    title: "Back end & data",
+    items: [".NET Core", "Entity Framework", "PostgreSQL", "SQL Server", "Supabase", "Firebase", "Spring Boot", "Kafka"],
+  },
+  {
+    title: "Tools & practice",
+    items: ["Git", "Azure DevOps", "CI/CD", "Linux", "Postman", "Playwright", "Vitest", "Claude Code", "LaTeX", "Mermaid"],
+  },
+];
 
 export const AboutSection = () => {
-  const { ref, isInView } = useInView();
+  const { ref, isInView } = useInView({ threshold: 0.08 });
 
   return (
     <section
       id="about"
       ref={ref}
       data-visible={isInView ? "true" : "false"}
-      className="py-24 px-4 relative"
+      className="border-y border-line bg-surface"
     >
-      <div className="container mx-auto max-w-5xl">
-        <h2
-          style={{ "--reveal-delay": "0ms" }}
-          className="reveal-up text-3xl md:text-4xl font-bold mb-23 text-center"
-        >
-          About <span className="text-primary"> Me </span>
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <h3
-              style={{ "--reveal-delay": "120ms" }}
-              className="reveal-up text-2xl font-semibold"
+      <div className="shell py-24 sm:py-32">
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+          <div>
+            <SectionHeading label="about" title="A curious builder." />
+            <div
+              className="reveal mt-6 max-w-xl space-y-5 text-[1.0625rem] leading-relaxed text-pretty text-ink-2"
+              style={{ "--delay": "80ms" }}
             >
-              Passionate Web Developer
-            </h3>
-            <p
-              style={{ "--reveal-delay": "200ms" }}
-              className="reveal-up text-muted-foreground"
-            >
-              I'm a full-stack developer who graduated in 2024 and genuinely
-              enjoys building things that actually works, looks good, and runs
-              smooth. I like taking ideas from "what if" to "it works", handling
-              both the frontend polish and the backend logic along the way.
-            </p>
-            <p
-              style={{ "--reveal-delay": "280ms" }}
-              className="reveal-up text-muted-foreground"
-            >
-              On the frontend, I craft clean and responsive interfaces using
-              React and Tailwind CSS. On the backend, I work with C# and .NET
-              Core to build reliable application services. I've also explored
-              Java, Flutter, and Python, which helps me remain flexible and
-              comfortable jumping between different tools and platforms. I'm
-              always learning, experimenting, and improving because - there's
-              always a better way.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
-              <a
-                style={{ "--reveal-delay": "360ms" }}
-                href="#contact"
-                className="reveal-up cosmic-button"
-              >
-                Contact Me
-              </a>
-              <a
-                style={{ "--reveal-delay": "430ms" }}
-                href=""
-                className="reveal-up px-6 py-2 rounded-full border border-primary text-primary font-semibold hover:bg-primary/30 transition-colors duration-300"
-              >
-                Download CV
-              </a>
+              <p>
+                I like taking an idea from &ldquo;what if&rdquo; to &ldquo;it
+                works&rdquo;, and then making it fast, clear and dependable.
+              </p>
+              <p>
+                At work I build enterprise systems with C#, .NET, SQL and
+                Flutter, and I push for good testing habits and PostgreSQL. On my
+                own products I reach for Next.js, TypeScript and Supabase, and
+                pick up whatever else the problem needs.
+              </p>
+              <p>
+                Outside of code I follow finance and investing, which is how
+                Xponent started.
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6">
-            <div
-              style={{ "--reveal-delay": "180ms" }}
-              className="reveal-up gradient-border motion-card p-6"
-            >
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/20">
-                  <Code className="w-6 h-6 text-primary" />
-                </div>
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg">
-                    Application Development
-                  </h4>
-                  <p className="text-muted-foreground">
-                    Build applications with modern interactive UI and solid
-                    backend services on clean structure and maintainable code.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div
-              style={{ "--reveal-delay": "290ms" }}
-              className="reveal-up gradient-border motion-card p-6"
-            >
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/20">
-                  <Wrench className="w-6 h-6 text-primary" />
-                </div>
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg">Problem Analysis</h4>
-                  <p className="text-muted-foreground">
-                    Breaking down complex problems, identifying real user pain
-                    points, and turning them into clear and actionable
-                    solutions.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div
-              style={{ "--reveal-delay": "400ms" }}
-              className="reveal-up gradient-border motion-card p-6"
-            >
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/20">
-                  <Briefcase className="w-6 h-6 text-primary" />
-                </div>
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg">
-                    Delivery & Ownership
-                  </h4>
-                  <p className="text-muted-foreground">
-                    Taking ownership of features and projects, managing tasks,
-                    priorities, and deadlines to deliver reliable results.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="reveal" style={{ "--delay": "120ms" }}>
+            <h3 className="eyebrow">Experience and education</h3>
+            <ol className="mt-4 border-t border-line">
+              {timeline.map((item) => (
+                <li
+                  key={item.place}
+                  className="grid gap-1 border-b border-line py-6 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+                >
+                  <p className="font-mono text-xs leading-6 text-ink-3">{item.period}</p>
+                  <div>
+                    <p className="font-medium text-ink">{item.role}</p>
+                    <p className="text-sm text-ink-3">{item.place}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-pretty text-ink-2">
+                      {item.summary}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
+        </div>
+
+        <div className="reveal mt-20 sm:mt-24" style={{ "--delay": "160ms" }}>
+          <h3 className="eyebrow">Toolkit</h3>
+          <dl className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {skillGroups.map((group) => (
+              <div key={group.title} className="bg-surface p-5 sm:p-6">
+                <dt className="text-sm font-medium text-ink">{group.title}</dt>
+                <dd className="mt-3">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[0.8125rem] text-ink-2"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

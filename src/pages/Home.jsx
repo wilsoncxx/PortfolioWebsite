@@ -1,25 +1,25 @@
-import { StarBackgroud } from "@/Components/StarBackground";
-import { Navbar } from "../Components/NavBar";
-import { HeroSection } from "../Components/HeroSection";
-import { AboutSection } from "../Components/AboutSection";
-import { SkillsSection } from "../Components/SkillsSection";
-import { ProjectsSection } from "../Components/ProjectsSection";
-import { ContactSection } from "../Components/ContactSection";
-import { Footer } from "../Components/Footer";
+import { Navbar } from "@/Components/NavBar";
+import { HeroSection } from "@/Components/HeroSection";
+import { ProjectsSection } from "@/Components/ProjectsSection";
+import { AboutSection } from "@/Components/AboutSection";
+import { ContactSection } from "@/Components/ContactSection";
+import { Footer } from "@/Components/Footer";
 
-export const Home = () => {
-  return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <StarBackgroud />
-      <Navbar />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
-  );
-};
+export const Home = () => (
+  <>
+    <a
+      href="#main"
+      className="fixed top-3 left-3 z-[60] -translate-y-20 rounded-full bg-ink px-4 py-2 text-sm text-canvas transition-transform focus:translate-y-0"
+    >
+      Skip to content
+    </a>
+    <Navbar />
+    <main id="main">
+      <HeroSection />
+      <ProjectsSection />
+      <AboutSection />
+      <ContactSection />
+    </main>
+    <Footer />
+  </>
+);

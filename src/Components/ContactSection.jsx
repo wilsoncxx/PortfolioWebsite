@@ -1,295 +1,197 @@
-import {
-  CheckCircle2,
-  Github,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Phone,
-  Send,
-} from "lucide-react";
-import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
 import {
   contactEmailHref,
-  contactFormEndpoint,
+  githubUrl,
+  linkedinUrl,
+  phoneNumbers,
   recipientEmail,
+  resumeHref,
+  webmailLinks,
 } from "@/lib/contact";
 import { useInView } from "@/lib/useInView";
+import { SectionHeading } from "./SectionHeading";
 
-const phoneNumbers = [
-  {
-    country: "MY",
-    label: "+60 11-5508 6875",
-    href: "tel:+601155086875",
+const copyStates = {
+  idle: { label: "Copy email", announcement: "" },
+  copied: { label: "Copied", announcement: "Email address copied" },
+  failed: {
+    label: "Couldn't copy",
+    announcement: "Couldn't copy. Select the email address to copy it.",
   },
-  {
-    country: "SG",
-    label: "+65 8087 4152",
-    href: "tel:+6580874152",
-  },
-];
+};
 
-const socialLinks = [
-  {
-    label: "GitHub",
-    href: "https://github.com/wilsoncxx",
-    icon: Github,
-  },
-  {
-    label: "Email",
-    href: contactEmailHref,
-    icon: Mail,
-  },
-];
+const CopyEmailButton = () => {
+  const [status, setStatus] = useState("idle");
 
-export const ContactSection = () => {
-  const { ref, isInView } = useInView();
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  useEffect(() => {
+    if (status === "idle") return;
+    const timer = setTimeout(() => setStatus("idle"), 2400);
+    return () => clearTimeout(timer);
+  }, [status]);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const message = String(formData.get("message") || "").trim();
-
-    if (!name || !email || !message) {
-      toast({
-        title: "Missing details",
-        description: "Please complete every field before sending.",
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-
+  const copyEmail = async () => {
     try {
-      const response = await fetch(contactFormEndpoint, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _replyto: email,
-          _subject: `Portfolio inquiry from ${name}`,
-          _template: "table",
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Unable to send message");
-      }
-
-      toast({
-        title: "Message sent",
-        description: "Thanks for reaching out. I will get back to you soon.",
-      });
-      form.reset();
+      await navigator.clipboard.writeText(recipientEmail);
+      setStatus("copied");
     } catch {
-      toast({
-        variant: "destructive",
-        title: "Message not sent",
-        description: "Please try again or email me using the link beside the form.",
-      });
-    } finally {
-      setIsSubmitting(false);
+      setStatus("failed");
     }
   };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={copyEmail}
+        className="btn btn-secondary"
+        aria-label="Copy email address"
+      >
+        {status === "copied" ? (
+          <Check className="size-4 text-accent" aria-hidden="true" />
+        ) : (
+          <Copy className="size-4" aria-hidden="true" />
+        )}
+        <span aria-hidden="true">{copyStates[status].label}</span>
+      </button>
+      <span className="sr-only" role="status">
+        {copyStates[status].announcement}
+      </span>
+    </>
+  );
+};
+
+const NewTabLink = ({ href, children, className = "" }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    className={`inline-flex items-center gap-1 text-ink transition-colors hover:text-accent ${className}`}
+  >
+    {children}
+    <ArrowUpRight className="size-3.5 text-ink-3" aria-hidden="true" />
+    <span className="sr-only"> (opens in a new tab)</span>
+  </a>
+);
+
+const DetailRow = ({ label, children }) => (
+  <div className="grid gap-1.5 py-5 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+    <dt className="eyebrow sm:leading-6">{label}</dt>
+    <dd className="space-y-1.5">{children}</dd>
+  </div>
+);
+
+export const ContactSection = () => {
+  const { ref, isInView } = useInView({ threshold: 0.1 });
 
   return (
     <section
       id="contact"
       ref={ref}
       data-visible={isInView ? "true" : "false"}
-      className="py-24 px-4 relative overflow-hidden bg-secondary/30"
+      className="shell py-24 sm:py-32"
     >
-      <div
-        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent"
-        aria-hidden="true"
-      />
+      <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-line bg-surface">
+        <div
+          className="contact-glow absolute inset-0 -z-10"
+          aria-hidden="true"
+        />
 
-      <div className="container mx-auto max-w-5xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2
-            style={{ "--reveal-delay": "0ms" }}
-            className="reveal-up text-3xl md:text-4xl font-bold mb-4"
-          >
-            Get In <span className="text-primary">Touch</span>
-          </h2>
+        <div className="grid lg:grid-cols-[1.3fr_1fr]">
+          <div className="px-6 py-10 sm:px-12 sm:py-14">
+            <SectionHeading label="contact" title="Let's build something together.">
+              I&apos;m open to software engineering roles and interesting
+              projects. Email is the best way to reach me.
+            </SectionHeading>
 
-          <p
-            style={{ "--reveal-delay": "90ms" }}
-            className="reveal-up text-muted-foreground mb-12"
-          >
-            Have a project, opportunity, or collaboration in mind? Send the
-            details and I will get back to you.
-          </p>
-        </div>
+            <div className="reveal mt-10" style={{ "--delay": "80ms" }}>
+              <a
+                href={contactEmailHref}
+                className="text-[clamp(1.125rem,5.6vw,2rem)] font-medium tracking-[-0.025em] text-ink underline decoration-line decoration-2 underline-offset-[10px] transition-colors duration-200 [overflow-wrap:anywhere] hover:decoration-accent"
+              >
+                {recipientEmail}
+              </a>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-8 lg:gap-10 items-start">
-          <div
-            style={{ "--reveal-delay": "170ms" }}
-            className="reveal-up space-y-6"
-          >
-            <div className="contact-kicker">
-              <MessageSquare className="h-4 w-4" />
-              <span>Available for meaningful work</span>
-            </div>
-
-            <div className="space-y-4">
-              <div className="contact-method">
-                <div className="contact-icon">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div className="contact-copy">
-                  <h3 className="contact-label">Email</h3>
-                  <a
-                    href={contactEmailHref}
-                    className="contact-value"
-                  >
-                    {recipientEmail}
-                  </a>
-                </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={contactEmailHref} className="btn btn-primary">
+                  <Mail className="size-4" aria-hidden="true" />
+                  Email me
+                </a>
+                <CopyEmailButton />
               </div>
 
-              <div className="contact-method">
-                <div className="contact-icon">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <div className="contact-copy">
-                  <h3 className="contact-label">Phone</h3>
-                  <div className="phone-stack">
-                    {phoneNumbers.map((phone) => (
-                      <a
-                        key={phone.country}
-                        href={phone.href}
-                        className="phone-pill"
-                        aria-label={`Call ${phone.country} number ${phone.label}`}
-                      >
-                        <span className="phone-pill-code">{phone.country}</span>
-                        <span>{phone.label}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="contact-method">
-                <div className="contact-icon">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div className="contact-copy">
-                  <h3 className="contact-label">Location</h3>
-                  <p className="contact-value">Malaysia and Singapore</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="contact-note">
-              <CheckCircle2 className="h-5 w-5 text-primary" />
-              <p>
-                Best for React, .NET, portfolio, dashboard, and application
-                development work.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-left text-sm font-semibold text-muted-foreground mb-3">
-                Connect
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {socialLinks.map((link) => {
-                  const Icon = link.icon;
-
-                  return (
+              <p className="mt-5 text-sm leading-relaxed text-ink-3">
+                No email app on this device? Write from{" "}
+                {webmailLinks.map((link, index) => (
+                  <span key={link.name}>
+                    {index > 0 ? " or " : null}
                     <a
-                      key={link.label}
                       href={link.href}
-                      target={
-                        link.href.startsWith("http") ? "_blank" : undefined
-                      }
-                      rel={
-                        link.href.startsWith("http") ? "noreferrer" : undefined
-                      }
-                      className="contact-social-link"
-                      aria-label={link.label}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-ink-2 underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent"
                     >
-                      <Icon className="h-4 w-4" />
-                      <span>{link.label}</span>
+                      {link.name}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
-                  );
-                })}
-              </div>
+                  </span>
+                ))}{" "}
+                in your browser.
+              </p>
             </div>
           </div>
 
-          <form
-            style={{ "--reveal-delay": "260ms" }}
-            className="reveal-up motion-card contact-form-card"
-            onSubmit={handleSubmit}
+          <dl
+            className="reveal divide-y divide-line border-t border-line px-6 py-4 sm:px-12 lg:border-t-0 lg:border-l lg:py-12"
+            style={{ "--delay": "160ms" }}
           >
-            <div className="mb-7 text-left">
-              <h3 className="text-2xl font-semibold mb-2">Send a Message</h3>
-              <p className="text-sm text-muted-foreground">
-                Share the context, timeline, and how I can help.
+            <DetailRow label="Phone">
+              {phoneNumbers.map((phone) => (
+                <p key={phone.href} className="flex flex-wrap items-baseline gap-x-2">
+                  <a href={phone.href} className="text-ink transition-colors hover:text-accent">
+                    {phone.label}
+                  </a>
+                  <span className="text-sm text-ink-3">{phone.country}</span>
+                </p>
+              ))}
+            </DetailRow>
+
+            <DetailRow label="WhatsApp">
+              {phoneNumbers
+                .filter((phone) => phone.whatsapp)
+                .map((phone) => (
+                  <p key={phone.whatsapp}>
+                    <NewTabLink href={phone.whatsapp}>Message {phone.label}</NewTabLink>
+                  </p>
+                ))}
+            </DetailRow>
+
+            <DetailRow label="Profiles">
+              <p>
+                <NewTabLink href={linkedinUrl}>LinkedIn</NewTabLink>
               </p>
-            </div>
+              <p>
+                <NewTabLink href={githubUrl}>GitHub</NewTabLink>
+              </p>
+            </DetailRow>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="contact-field">
-                <label htmlFor="name">Your Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  autoComplete="name"
-                  className="contact-input"
-                  placeholder="Your Name Here..."
-                />
-              </div>
+            <DetailRow label="Résumé">
+              <p>
+                <a
+                  href={resumeHref}
+                  download
+                  className="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"
+                >
+                  Download PDF
+                  <Download className="size-3.5 text-ink-3" aria-hidden="true" />
+                </a>
+              </p>
+            </DetailRow>
 
-              <div className="contact-field">
-                <label htmlFor="email">Your Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  autoComplete="email"
-                  className="contact-input"
-                  placeholder="you@example.com"
-                />
-              </div>
-            </div>
-
-            <div className="contact-field mt-5">
-              <label htmlFor="message">Your Message</label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                className="contact-input contact-textarea"
-                placeholder="Hello, I would like to talk about..."
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="cosmic-button mt-6 w-full flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-70"
-            >
-              <span>{isSubmitting ? "Preparing..." : "Send Message"}</span>
-              <Send size={16} />
-            </button>
-          </form>
+            <DetailRow label="Based in">
+              <p className="text-ink">Singapore and Malaysia</p>
+            </DetailRow>
+          </dl>
         </div>
       </div>
     </section>

@@ -1,133 +1,88 @@
-import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
+import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
+import { resumeHref } from "@/lib/contact";
+import { cn } from "@/lib/utils";
+import { LogoMark, Wordmark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
-  { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+  { name: "Work", id: "work" },
+  { name: "About", id: "about" },
+  { name: "Contact", id: "contact" },
 ];
 
+const useActiveSection = (ids) => {
+  const [activeId, setActiveId] = useState(null);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+
+    const top = document.getElementById("top");
+    const sections = [top, ...ids.map((id) => document.getElementById(id))].filter(Boolean);
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, [ids]);
+
+  return activeId;
+};
+
+const sectionIds = navItems.map((item) => item.id);
+
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isMenuOpen]);
-
-  useEffect(() => {
-    if (!isMenuOpen) return;
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setIsMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isMenuOpen]);
+  const activeId = useActiveSection(sectionIds);
 
   return (
-    <>
-      <nav
-        className={cn(
-          "fixed left-0 top-0 z-50 w-full transition-all duration-300",
-          isScrolled
-            ? "py-3 bg-background/80 backdrop-blur-md shadow-xs"
-            : "py-5"
-        )}
-      >
-        <div className="relative mx-auto flex w-full max-w-[1400px] box-border items-center justify-between gap-3 px-4 sm:px-8">
-          <a
-            className="flex min-w-0 flex-1 items-center pr-24 text-base font-bold text-primary sm:text-xl md:pr-0"
-            href="#hero"
-          >
-            <span className="relative z-10 truncate whitespace-nowrap">
-              <span className="text-glow text-foreground"> Wilson's </span>{" "}
-              Portfolio
-            </span>
-          </a>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="mx-auto flex h-14 max-w-[68rem] items-center justify-between gap-2 rounded-full border border-line/80 bg-canvas/75 pr-2 pl-3 shadow-[var(--shadow-pill)] backdrop-blur-xl backdrop-saturate-150 sm:pl-4">
+        <a
+          href="#top"
+          className="flex items-center gap-2.5 rounded-full"
+          aria-label="wilson.cxx, back to top"
+        >
+          <LogoMark className="size-8" />
+          <Wordmark className="hidden sm:inline" />
+        </a>
 
-          <div className="hidden shrink-0 items-center gap-8 md:flex">
-            {navItems.map((item) => (
+        <nav aria-label="Primary" className="flex items-center gap-0.5 sm:gap-1">
+          {navItems.map((item) => {
+            const isActive = activeId === item.id;
+
+            return (
               <a
-                key={item.name}
-                href={item.href}
-                className="text-foreground/80 transition-colors duration-100 hover:text-primary"
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={isActive ? "location" : undefined}
+                className={cn(
+                  "rounded-full px-2.5 py-1.5 text-sm transition-colors duration-200 sm:px-3.5",
+                  isActive ? "bg-raised text-ink" : "text-ink-2 hover:text-ink",
+                )}
               >
                 {item.name}
               </a>
-            ))}
-            <ThemeToggle />
-          </div>
+            );
+          })}
 
-          <div className="absolute right-4 top-1/2 flex shrink-0 -translate-y-1/2 items-center gap-2 sm:right-8 md:hidden">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setIsMenuOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors duration-300 hover:bg-foreground/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              aria-controls="mobile-navigation"
-              aria-expanded={isMenuOpen}
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <div
-        id="mobile-navigation"
-        className={cn(
-          "fixed inset-0 z-40 flex min-h-screen flex-col items-center justify-center bg-background/95 px-6 backdrop-blur-md md:hidden",
-          "transition-all duration-300",
-          isMenuOpen
-            ? "visible opacity-100 pointer-events-auto"
-            : "invisible opacity-0 pointer-events-none"
-        )}
-      >
-        <div
-          className={cn(
-            "flex flex-col items-center space-y-8 text-xl transition-all duration-300",
-            isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-          )}
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              className="text-foreground/95 transition-colors duration-100 hover:text-primary"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {item.name}
-            </a>
-          ))}
-        </div>
+          <a
+            href={resumeHref}
+            download
+            className="btn btn-primary btn-sm ml-1.5 hidden min-[460px]:inline-flex"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            Résumé
+          </a>
+          <ThemeToggle className="ml-0.5" />
+        </nav>
       </div>
-    </>
+    </header>
   );
 };
