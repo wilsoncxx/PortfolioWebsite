@@ -41,7 +41,9 @@ const projects = [
     },
     address: "xponent-f5bb9f.vercel.app",
     liveUrl: "https://xponent-f5bb9f.vercel.app",
-    note: "Create a free account to try it; a short guide sets it up.",
+    demoUrl: "https://xponent-f5bb9f.vercel.app/demo",
+    signUpUrl: "https://xponent-f5bb9f.vercel.app/register",
+    note: "The demo opens a shared sample portfolio, no sign-up needed.",
   },
   {
     id: "spotter",
@@ -69,12 +71,14 @@ const projects = [
     image: {
       small: spotterSmall,
       large: spotterLarge,
-      largeWidth: 1440,
-      alt: "Spotter's Today page for a sample business: revenue, sessions, active trainees and outstanding payments, today's four sessions and a list of items that need attention.",
+      largeWidth: 1600,
+      alt: "Spotter's Today page for a sample business: revenue, sessions, active trainees and outstanding payments, today's three sessions, quick logging for each trainee and a list of items that need attention.",
     },
     address: "spotter-1f47e4.vercel.app",
     liveUrl: "https://spotter-1f47e4.vercel.app",
-    note: "Create a free account to try it.",
+    demoUrl: "https://spotter-1f47e4.vercel.app/demo",
+    signUpUrl: "https://spotter-1f47e4.vercel.app/signup",
+    note: "The demo opens a shared sample business, no sign-up needed.",
   },
   {
     id: "weather",
@@ -183,10 +187,15 @@ const ProjectCard = ({ project, index }) => {
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3">
-            <ExternalLink href={project.liveUrl} className="btn btn-primary">
-              Open live app
+            <ExternalLink href={project.demoUrl ?? project.liveUrl} className="btn btn-primary">
+              {project.demoUrl ? "Try the demo" : "Open live app"}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </ExternalLink>
+            {project.signUpUrl ? (
+              <ExternalLink href={project.signUpUrl} className="text-link text-sm">
+                Create an account
+              </ExternalLink>
+            ) : null}
             {project.sourceUrl ? (
               <ExternalLink href={project.sourceUrl} className="text-link text-sm">
                 <Github className="size-4" aria-hidden="true" />
