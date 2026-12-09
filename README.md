@@ -8,8 +8,8 @@ The portfolio of Wilson Cho, a software engineer in Singapore and Malaysia who b
 
 | Project | What it is | Live |
 | --- | --- | --- |
-| **Xponent** | Personal finance across brokers and currencies: net worth in USD, SGD and MYR, XIRR returns against ETFs, daily prices. | [xponent-f5bb9f.vercel.app](https://xponent-f5bb9f.vercel.app) |
-| **Spotter** | Business manager for personal trainers: trainees, packages, sessions, payments, expenses and reports. | [spotter-1f47e4.vercel.app](https://spotter-1f47e4.vercel.app) |
+| **Xponent** | Personal finance across brokers and currencies: net worth in USD, SGD and MYR, XIRR returns against ETFs, daily prices. | [xponent-f5bb9f.vercel.app](https://xponent-f5bb9f.vercel.app) · [demo](https://xponent-f5bb9f.vercel.app/demo) |
+| **Spotter** | Business manager for personal trainers: trainees, packages, sessions, payments, expenses and reports. | [spotter-1f47e4.vercel.app](https://spotter-1f47e4.vercel.app) · [demo](https://spotter-1f47e4.vercel.app/demo) |
 | **Weather App** (TaWES) | Weather and air quality for people living with asthma, with the GINA asthma control test. | [wilsoncxx.github.io/weather-app](https://wilsoncxx.github.io/weather-app/) · [source](https://github.com/wilsoncxx/weather-app) |
 
 ## Stack
@@ -49,7 +49,7 @@ npm run preview   # serves dist/
 
 ## Editing content
 
-- **Projects:** the `projects` array in `src/Components/ProjectsSection.jsx`. Screenshots live in `src/assets/projects/` as 16:10 WebP at two widths, `<name>-960.webp` and `<name>-1600.webp`; the browser picks the smaller one on phones.
+- **Projects:** the `projects` array in `src/Components/ProjectsSection.jsx`. A project with `demoUrl` gets a **Try the demo** button that opens its shared demo account in one click (Xponent's and Spotter's `/demo`), and `signUpUrl` adds **Create an account**; without them the button is **Open live app**. Screenshots live in `src/assets/projects/` as 16:10 WebP at two widths, `<name>-960.webp` and `<name>-1600.webp`; the browser picks the smaller one on phones.
 - **Experience and skills:** `timeline` and `skillGroups` in `src/Components/AboutSection.jsx`; the three facts under the hero are `facts` in `src/Components/HeroSection.jsx`.
 - **Résumé:** export the PDF from Overleaf, save it over `public/ChoXuanXian_SoftwareEngineer_Resume.pdf` with the same name, and push. Every résumé button links to that file.
 - **Contact details:** `src/lib/contact.js`.
